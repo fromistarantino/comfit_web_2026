@@ -22,9 +22,9 @@
 
 <div style="background: #18181B; color: #E4E4E7;">
 <div class="cf-top" style="max-width: 1200px; margin: 0 auto; padding: 6px 24px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; min-height: 34px; flex-wrap: wrap; font-size: 12px; line-height: 1.5;">
-<span><strong style="color: #FFFFFF;">오픈 준비 중</strong><span class="cf-long"> 지금은 무료 PC 검진 이벤트에 참여할 수 있습니다. SHOP은 가오픈(테스트 화면)이고, 장터·시세와 로그인은 준비 중입니다.</span><span class="cf-short"> 지금은 무료 검진 이벤트만 열려 있어요.</span></span>
+<span><strong style="color: #FFFFFF;">오픈 준비 중</strong><span class="cf-long"> 지금은 무료 PC 검진을 이용할 수 있습니다. SHOP은 가오픈(테스트 화면)이고, 장터·시세와 로그인은 준비 중입니다.</span><span class="cf-short"> 지금은 무료 PC 검진을 이용할 수 있어요.</span></span>
 <nav aria-label="이용 메뉴" style="display: flex; gap: 18px; color: #A1A1AA;">
-<a href="join.html" style="color: #B6F24B; font-weight: 700;">이벤트 참여</a>
+<a href="download.html" style="color: #B6F24B; font-weight: 700;">프로그램 다운로드</a>
 <a href="help.html">고객센터</a>
 <a href="login.html">로그인</a>
 </nav>
@@ -37,7 +37,7 @@
 <nav aria-label="주 메뉴" class="cf-nav">
 <a href="index.html">HOME</a>
 <a href="diagnose.html">검진</a>
-<a href="event.html" style="color: #047857; font-weight: 700;">이벤트</a>
+<a href="download.html">다운로드</a>
 <a href="list.html">SHOP</a>
 <a href="market.html">장터</a>
 <a href="price.html">시세</a>
@@ -153,8 +153,7 @@
 <nav aria-label="이용 안내" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #52525B;">
 <strong style="font-size: 15px; color: #09090B;">이용 안내</strong>
 <a href="guide.html">서비스 소개·검진 안내</a>
-<a href="event.html">이벤트 안내</a>
-<a href="join.html">이벤트 참여</a>
+<a href="event.html">종료된 이벤트 안내</a>
 <a href="download.html">프로그램 다운로드</a>
 </nav>
 <nav aria-label="고객 지원" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #52525B;">
@@ -203,10 +202,10 @@ class Component extends DCLogic {
       ['f2', 'check', '검진', '검진 데이터는 어디에 쓰이나요?', '검진 기록은 내 PC에만 저장됩니다. 현재 버전(1.0.0)은 검진 데이터를 어디에도 보내지 않습니다. 나중에 업로드를 열면 기본값은 "보내지 않음"이고, 동의한 경우에만 개인을 알아볼 수 없는 검진 데이터를 보냅니다 (열기 전에 개인정보처리방침으로 먼저 알림).'],
       ['f3', 'trade', '거래', '결과표가 있으면 고장이 없다는 뜻인가요?', '아닙니다. 결과표는 검사한 시점의 측정 결과이며 성능이나 수명을 보증하지 않습니다.'],
       ['f4', 'trade', '거래', '부품을 팔려면 어떻게 하나요?', '부품을 꽂은 PC에서 검진하고, 받은 검진 번호로 판매 입찰을 올립니다. 거래 서비스는 준비 중이라 지금은 판매 등록이 되지 않습니다.'],
-      ['f5', 'event', '공모전', '공모전은 누가 참가할 수 있나요?', '만 14세 이상이고 Windows PC를 가진 분이면 참가할 수 있습니다. PC 한 대당 한 번입니다.'],
-      ['f6', 'account', '계정', '로그인 없이도 쓸 수 있나요?', '검진과 공모전 간편 참가는 로그인 없이 됩니다. 거래와 기록 모아 보기는 로그인이 필요합니다.']
+      ['f5', 'event', '이벤트', 'PC 건강검진 DAY 이벤트는 끝났나요?', '네, 2026. 11. 30.에 종료되었습니다. 당첨자는 발표일에 참여할 때 적은 이메일 또는 휴대폰 번호로 개별 안내합니다. 자세한 내용은 종료된 이벤트 안내 페이지에서 볼 수 있습니다.'],
+      ['f6', 'account', '계정', '로그인 없이도 쓸 수 있나요?', '검진은 로그인 없이 됩니다. 거래와 기록 모아 보기는 로그인이 필요합니다.']
     ];
-    const faqCats = [['all', '전체'], ['check', '검진'], ['trade', '거래'], ['event', '공모전'], ['account', '계정']]
+    const faqCats = [['all', '전체'], ['check', '검진'], ['trade', '거래'], ['event', '이벤트'], ['account', '계정']]
       .map(([id, label]) => ({ label, on: s.faqCat === id, off: s.faqCat !== id, pick: () => this.setState({ faqCat: id, open: '' }) }));
     const faqs = faqDefs.filter((f) => s.faqCat === 'all' || f[1] === s.faqCat)
       .map(([id, c, cat, q, a]) => ({ id, cat, q, a, open: s.open === id, closed: s.open !== id, toggle: toggle(id) }));
