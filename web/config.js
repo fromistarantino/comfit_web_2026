@@ -18,7 +18,7 @@ window.COMFIT = {
   eventTarget: '만 14세 이상, Windows PC를 가진 누구나 (1인 1회)',
 
   // 접수를 받는 중이면 true, 마감하면 false (false면 참여 양식 대신 "마감" 안내가 나옵니다)
-  eventOpen: true,
+  eventOpen: false,
 
   // 경품 목록 (이벤트 안내 페이지에 사진과 함께 나옵니다)
   //   rank: 등수, name: 상품 이름, img: 사진 파일 (web/assets 폴더, 없으면 '' 로 비워 두면 사진 없이 표시)
